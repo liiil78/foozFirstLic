@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مغامرة الحروف الإنجليزية – A و B</title>
+<style>
+:root{--bg:#fff7e8;--card:#fff;--ink:#3b2f5c;--a:#ff7a8a;--a2:#ffe0e5;--b:#4aa8ff;--b2:#dcefff;--g:#5ccf8c;--y:#ffd45c;--bad:#ff9a62;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2347;--card:#3a3160;--ink:#fff4e0;--a2:#5a3a54;--b2:#32507a;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo Bhaijaan 2","Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.5;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Comic Sans MS","Chalkboard SE","Trebuchet MS",Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);box-shadow:0 3px 12px #0002;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:22px;padding:10px 18px;background:var(--y);color:#3b2f5c;font-weight:700;box-shadow:0 4px 0 #0003;transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+nav button.on{background:var(--g)}
+.stars{background:var(--a2);color:var(--ink);padding:6px 14px;border-radius:20px;font-weight:700}
+main{max-width:900px;margin:0 auto;padding:20px 16px 30px;text-align:center;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+h1{font-size:clamp(28px,6vw,46px);margin:.3em 0}h2{font-size:clamp(24px,5vw,34px);margin:.3em 0}
+.card{background:var(--card);border-radius:30px;padding:22px;margin:16px auto;box-shadow:0 8px 0 #0002}
+.big{font-size:clamp(90px,26vw,190px);font-weight:900;line-height:1;margin:0 8px}
+.A{color:var(--a)}.B{color:var(--b)}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+.spk{background:var(--g);width:64px;height:64px;padding:0;border-radius:50%;font-size:30px}
+.pic{width:min(240px,60vw);height:auto}
+.opt{background:var(--card);min-width:110px;min-height:110px;font-size:42px;border:4px solid var(--y)}
+.opt svg{width:90px;height:90px}
+.opt.ok{background:#b8f0cc;border-color:var(--g)}.opt.no{background:#ffd9c4;border-color:var(--bad)}
+.msg{min-height:2.4em;font-size:26px;font-weight:800}
+.bar{height:16px;background:var(--a2);border-radius:10px;overflow:hidden;margin:10px auto;max-width:420px}.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+.sky{background:linear-gradient(#bfe6ff,#fff7e8);border-radius:30px;padding:10px}
+.pron{font-size:26px;background:var(--y);color:#3b2f5c;border-radius:16px;padding:2px 14px;display:inline-block}
+.mini{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border-radius:24px;padding:12px 18px;box-shadow:0 5px 0 #0002}
+.mini svg{width:110px;height:110px}
+footer{text-align:center;padding:18px 12px calc(22px + env(safe-area-inset-bottom,0px));font-weight:700;background:var(--a2)}
+.sel{outline:6px solid var(--b)}.gone{visibility:hidden}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav id="nav"></nav>
+  <span class="stars">⭐ <span id="st">0</span></span>
+</header>
+<main id="app"></main>
+<footer>إعداد أ. فوزية الظاهري</footer>
+
+<script>
+/* ---------- Data & pictures (inline SVG) ---------- */
+const face='<circle cx="42" cy="58" r="5" fill="#3b2f5c"/><circle cx="68" cy="58" r="5" fill="#3b2f5c"/><path d="M44 72q11 10 22 0" stroke="#3b2f5c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="36" cy="68" r="5" fill="#ff9aa8" opacity=".7"/><circle cx="74" cy="68" r="5" fill="#ff9aa8" opacity=".7"/>';
+const SVG={
+apple:`<svg viewBox="0 0 110 110"><path d="M55 28q-6-16 8-22" stroke="#7a4b2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 22q18-12 28 2q-16 10-28-2z" fill="#5ccf8c"/><path d="M55 30C30 14 8 34 14 64c5 26 28 42 41 34c13 8 36-8 41-34C102 34 80 14 55 30z" fill="#ff5a6e"/><ellipse cx="32" cy="46" rx="6" ry="10" fill="#fff" opacity=".4"/>${face}</svg>`,
+ball:`<svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="#4aa8ff"/><path d="M12 42q43 22 86 0M12 70q43-22 86 0" stroke="#fff" stroke-width="9" fill="none"/><circle cx="55" cy="55" r="14" fill="#ffd45c"/><ellipse cx="34" cy="30" rx="8" ry="5" fill="#fff" opacity=".5"/></svg>`,
+ant:`<svg viewBox="0 0 110 110"><g stroke="#3b2f5c" stroke-width="4" stroke-linecap="round"><path d="M30 70l-10 22M50 72l-4 24M70 72l6 24M90 68l12 20M80 38q8-20 18-18M88 42q14-8 18 4" fill="none"/></g><ellipse cx="22" cy="62" rx="16" ry="14" fill="#c0504d"/><ellipse cx="55" cy="62" rx="16" ry="14" fill="#c0504d"/><ellipse cx="88" cy="52" rx="19" ry="17" fill="#c0504d"/><circle cx="84" cy="48" r="4" fill="#fff"/><circle cx="85" cy="48" r="2" fill="#3b2f5c"/><circle cx="96" cy="48" r="4" fill="#fff"/><circle cx="97" cy="48" r="2" fill="#3b2f5c"/><path d="M84 60q6 6 12 0" stroke="#3b2f5c" stroke-width="3" fill="none"/></svg>`,
+banana:`<svg viewBox="0 0 110 110"><path d="M20 24q10 62 72 62q8 0 6-8q-50 6-58-58q-2-8-20 4z" fill="#ffd45c" stroke="#d9a520" stroke-width="4" stroke-linejoin="round"/><path d="M16 22l8-8" stroke="#7a4b2a" stroke-width="7" stroke-linecap="round"/><circle cx="52" cy="62" r="3.5" fill="#3b2f5c"/><circle cx="70" cy="74" r="3.5" fill="#3b2f5c"/><path d="M54 74q7 6 14-2" stroke="#3b2f5c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`};
+const W={
+ apple:{en:'Apple',ar:'تفاحة',p:'أَبْل',L:'A'},
+ ant:{en:'Ant',ar:'نملة',p:'أَنْت',L:'A'},
+ ball:{en:'Ball',ar:'كرة',p:'بُول',L:'B'},
+ banana:{en:'Banana',ar:'موزة',p:'بَنَانَا',L:'B'}};
+const LET={A:{cls:'A',name:'أيْ',snd:'صوت الحرف مثل «أَ» في أَبْل',words:['apple','ant'],say:'A'},
+           B:{cls:'B',name:'بي',snd:'صوت الحرف مثل «بْ» في بُول',words:['ball','banana'],say:'B'}};
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+
+/* ---------- Audio (Web Speech API, English voice) ---------- */
+function say(t,rate){
+  try{
+    const s=window.speechSynthesis;s.cancel();
+    const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate||.7;u.pitch=1.15;
+    const v=s.getVoices().find(v=>/^en[-_]US/i.test(v.lang))||s.getVoices().find(v=>/^en/i.test(v.lang));
+    if(v)u.voice=v;s.speak(u);
+  }catch(e){}
+}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+const spk=(t)=>`<button class="spk" aria-label="استمع" onclick="say('${t}')">🔊</button>`;
+
+/* ---------- State ---------- */
+let stars=0;const $=id=>document.getElementById(id);
+function addStar(){stars++;$('st').textContent=stars}
+const praise=['أحسنت! 🎉','رائع جدًا! 🌟','ممتاز! 👏','أنت بطل! 🏆'];
+const retry=['حاول مرة أخرى 💪','قريب! جرّب ثانية 😊'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- Navigation ---------- */
+const NAV=[['home','الرئيسية'],['A','حرف A'],['B','حرف B'],['games','ألعاب']];
+function go(v){
+  $('nav').innerHTML=NAV.map(([k,t])=>`<button class="${(v===k||(v.startsWith('g')&&k==='games'))?'on':''}" onclick="go('${k}')">${t}</button>`).join('');
+  const f={home,A:()=>letter('A'),B:()=>letter('B'),games,g1,g2,g3,end}[v];
+  $('app').innerHTML='';f();scrollTo(0,0);
+  const m=$('app');m.style.animation='none';void m.offsetWidth;m.style.animation='';
+}
+
+/* ---------- Pages ---------- */
+function home(){ $('app').innerHTML=`
+ <div class="sky"><h1>مرحبًا يا بطل! 👋</h1>
+ <p>اليوم سنتعلم أول حرفين في اللغة الإنجليزية!</p>
+ <div class="row"><span class="big en A">A a</span><span class="big en B">B b</span></div>
+ <p>اضغط على <b>🔊</b> لتسمع الحرف، ثم كرّر معي بصوت عالٍ!</p>
+ <button style="font-size:30px;padding:14px 34px" onclick="go('A')">ابدأ المغامرة ▶</button></div>
+ <div class="card"><h2>خطوات المغامرة</h2><p>١) تعلّم حرف A &nbsp; ٢) تعلّم حرف B &nbsp; ٣) العب واجمع النجوم ⭐</p></div>`}
+
+function wordCard(k){const w=W[k];return `<div class="mini">${SVG[k]}
+ <div class="en" style="font-size:34px;font-weight:800">${w.en}</div><div>${w.ar}</div>
+ <span class="pron">${w.p}</span>${spk(w.en)}</div>`}
+
+function letter(L){const d=LET[L],l=L.toLowerCase();
+ $('app').innerHTML=`<h1>الحرف <span class="en ${d.cls}">${L}</span></h1>
+ <div class="card" style="background:var(--${l==='a'?'a2':'b2'})">
+  <div class="row"><span class="big en ${d.cls}">${L}</span><span class="big en ${d.cls}">${l}</span>${spk(d.say)}</div>
+  <p>الحرف الكبير <b class="en">${L}</b> والحرف الصغير <b class="en">${l}</b></p>
+  <p>اسم الحرف: <span class="pron">${d.name}</span></p><p>${d.snd} 🗣️</p>
+  <button onclick="say('${l}, ${l}, ${W[d.words[0]].en}')">🔊 اسمع الصوت</button></div>
+ <h2>${L} is for <span class="en">${W[d.words[0]].en}</span></h2>
+ <div class="row">${d.words.map(wordCard).join('')}</div>
+ <p>🎤 اضغط على 🔊 ثم قل الكلمة بصوتك!</p>
+ <button onclick="go('${L==='A'?'B':'games'}')">${L==='A'?'الحرف التالي: B ◀':'هيا نلعب ◀'}</button>`}
+
+function games(){$('app').innerHTML=`<h1>وقت اللعب! 🎮</h1><div class="row">
+ <button class="opt" style="font-size:24px;padding:20px" onclick="go('g1')">🔎<br>أين الحرف؟</button>
+ <button class="opt" style="font-size:24px;padding:20px" onclick="go('g2')">🧩<br>رتّب الصور</button>
+ <button class="opt" style="font-size:24px;padding:20px" onclick="go('g3')">❓<br>اختبار ممتع</button></div>`}
+
+/* Generic multiple-choice runner */
+function runQuiz(qs,title){let i=0,ok=0;
+ function show(){
+  if(i>=qs.length){$('app').innerHTML=`<h1>انتهت اللعبة! 🎉</h1><div class="card"><h2>نتيجتك: ${ok} من ${qs.length}</h2><p>${ok===qs.length?'أنت بطل الحروف! 🏆':'أحسنت! العب مرة ثانية لتصبح أفضل 💪'}</p></div><div class="row"><button onclick="go('games')">ألعاب أخرى</button><button onclick="go('end')">النهاية 🎈</button></div>`;return}
+  const q=qs[i];
+  $('app').innerHTML=`<h2>${title}</h2><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  <div class="card"><p style="font-size:26px;font-weight:800">${q.prompt}</p>${q.say?spk(q.say):''}
+  <div class="row" style="margin-top:14px">${q.opts.map((o,n)=>`<button class="opt" data-n="${n}">${o.html}</button>`).join('')}</div></div><div class="msg" id="msg"></div>`;
+  if(q.say)say(q.say);
+  let done=false;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   if(done)return;const o=q.opts[+b.dataset.n];
+   if(o.ok){done=true;b.classList.add('ok');ok++;addStar();$('msg').textContent=pick(praise);setTimeout(()=>{i++;show()},1200)}
+   else{b.classList.add('no');$('msg').textContent=pick(retry)}});
+ }
+ show()}
+const L=(c)=>`<span class="en ${c.toUpperCase()}">${c}</span>`;
+const P=(k)=>SVG[k];
+
+function g1(){const t=shuffle(['A','a','B','b','A','b']);
+ runQuiz(t.map(x=>({prompt:`أين الحرف ${L(x)} ؟`,say:x,opts:shuffle(['A','a','B','b']).map(c=>({html:L(c),ok:c===x}))})),'أين الحرف؟')}
+
+function g3(){runQuiz([
+ {prompt:'استمع واختر الصورة الصحيحة',say:'Apple',opts:shuffle([['apple',1],['ball',0]]).map(([k,o])=>({html:P(k),ok:!!o}))},
+ {prompt:`أي صورة تبدأ بحرف ${L('B')} ؟`,say:'B',opts:shuffle([['ball',1],['ant',0],['apple',0]]).map(([k,o])=>({html:P(k),ok:!!o}))},
+ {prompt:`ما الحرف الكبير للحرف ${L('a')} ؟`,say:'a',opts:shuffle([['A',1],['B',0]]).map(([k,o])=>({html:L(k),ok:!!o}))},
+ {prompt:`أي صورة تبدأ بحرف ${L('A')} ؟`,say:'A',opts:shuffle([['ant',1],['banana',0]]).map(([k,o])=>({html:P(k),ok:!!o}))},
+ {prompt:'استمع واختر الصورة الصحيحة',say:'Banana',opts:shuffle([['banana',1],['ant',0],['ball',0]]).map(([k,o])=>({html:P(k),ok:!!o}))}],'اختبار ممتع')}
+
+/* Matching: pick a picture, then the letter it starts with */
+function g2(){let left=shuffle(Object.keys(W)),sel=null,n=0;
+ $('app').innerHTML=`<h2>ضع كل صورة تحت أول حرف فيها</h2><div class="bar"><i id="pb" style="width:0"></i></div>
+ <div class="card"><p>١) اضغط على صورة &nbsp; ٢) ثم اضغط على الحرف الصحيح</p>
+ <div class="row" id="pics">${left.map(k=>`<button class="opt" id="p_${k}" data-k="${k}">${P(k)}<br><small class="en">${W[k].en}</small></button>`).join('')}</div></div>
+ <div class="row">${['A','B'].map(c=>`<button class="opt ${c}" style="font-size:70px;min-width:160px" data-l="${c}"><span class="en">${c} ${c.toLowerCase()}</span></button>`).join('')}</div><div class="msg" id="msg"></div>`;
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-k]').forEach(x=>x.classList.remove('sel'));sel=b.dataset.k;b.classList.add('sel');say(W[sel].en)});
+ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{
+  if(!sel){$('msg').textContent='اختر صورة أولاً 👆';return}
+  if(W[sel].L===b.dataset.l){const e=$('p_'+sel);e.classList.add('gone');sel=null;n++;addStar();
+   $('pb').style.width=n/4*100+'%';$('msg').textContent=pick(praise);
+   if(n===4)setTimeout(()=>{$('app').innerHTML=`<h1>أحسنت! رتّبت كل الصور 🎉</h1><div class="row"><button onclick="go('g2')">العب مرة ثانية</button><button onclick="go('games')">ألعاب أخرى</button></div>`},900)}
+  else $('msg').textContent=pick(retry)})}
+
+function end(){$('app').innerHTML=`<h1>أنت بطل الحروف! 🏆</h1>
+ <div class="card"><div class="row"><span class="big en A">A a</span><span class="big en B">B b</span></div>
+ <p>جمعت <b>${stars}</b> ⭐ — تعلّمت اليوم حرفين جديدين!</p><p>كرّر معي: <span class="en">A – Apple · B – Ball</span></p>
+ <button class="spk" style="width:auto;padding:0 22px" onclick="say('A, Apple. B, Ball.')">🔊 اسمع</button></div>
+ <button onclick="go('home')">من البداية 🔁</button>`}
+
+go('home');
+</script>
+</body>
+</html>
